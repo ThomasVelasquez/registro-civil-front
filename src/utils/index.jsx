@@ -196,6 +196,13 @@ export const getMatrimoniosList = async () => {
     return response?.data
 }
 
+export const getActaMatrimonioById = async (id) => {
+    const response = await axios.get(`${baseUrl}/matrimonios/${id}`)
+    return response?.data
+}
+
+
+
 export const createMatrimonios = async (
     numero_folio,
     numero_tomo,
@@ -237,6 +244,26 @@ export const createMatrimonios = async (
     return response?.data
 }
 
+export const updateActaMatrimonio = async (
+    id,
+    fecha_registro_mat,
+    lugar_registro_mat,
+    fecha_matrimonio,
+    lugar_matrimonio,
+    hora_matrimonio
+) => {
+
+    const payload = {
+        fecha_registro_mat,
+        lugar_registro_mat,
+        fecha_matrimonio,
+        lugar_matrimonio,
+        hora_matrimonio,
+    }
+
+    const response = await axios.patch(`${baseUrl}/matrimonios/${id}`, payload)
+    return response?.data
+}
 
 /* EMPLEADOS */
 
@@ -291,6 +318,30 @@ export const createDivorcio = async (
     return response
 
 }
+
+export const getActaDivorcioById = async (sentencia_id) => {
+    const response = await axios.get(`${baseUrl}/divorcios/${sentencia_id}`);
+    return response.data;
+}
+
+export const updateActaDivorcio = async (
+    sentencia_id, 
+    lugar_sentencia, poder_judicial, asunto_principal, motivo, 
+    lugar_registro_div, nombre_abogado, numero_ipsa_abogado
+) => {
+    const payload = {
+        lugar_sentencia, 
+        poder_judicial, 
+        asunto_principal, 
+        motivo, 
+        lugar_registro_div, 
+        nombre_abogado, 
+        numero_ipsa_abogado,
+    };
+
+    const response = await axios.patch(`${baseUrl}/divorcios/${sentencia_id}`, payload);
+    return response.data;
+};
 
 /* DEFUNCIONES */
 
