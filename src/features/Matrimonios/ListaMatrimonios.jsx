@@ -14,12 +14,10 @@ const ListaMatrimonios = () => {
     { label: "Hora Mat.", key: "hora_matrimonio" },
     { label: "Lugar Mat.", key: "lugar_matrimonio" },
     
-    // --- CÓNYUGE 1 (C1) ---
     { label: "Cédula C1", key: "cedula_c1" },
     { label: "Nombre C1", key: "nombre1_c1" },
     { label: "Apellido C1", key: "apellido1_c1" },
 
-    // --- CÓNYUGE 2 (C2) ---
     { label: "Cédula C2", key: "cedula_c2" },
     { label: "Nombre C2", key: "nombre1_c2" },
     { label: "Apellido C2", key: "apellido1_c2" },

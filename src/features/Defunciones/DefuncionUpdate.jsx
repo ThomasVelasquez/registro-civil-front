@@ -120,7 +120,7 @@ const DefuncionUpdate = () => {
                 numero_mpps_autoridad_def, denominacion_dependencia_salud);
 
             console.log(response, 'respuesta de actualización');
-            alert("✅ Acta de Defunción actualizada con éxito.");
+            alert("Acta de Defunción actualizada con éxito.");
 
             setValidate(true);
             setDefuncion(null);
@@ -128,7 +128,7 @@ const DefuncionUpdate = () => {
 
         } catch (error) {
             console.error("Error al actualizar:", error);
-            alert(`❌ Error al actualizar: ${error.message}`);
+            alert(`Error al actualizar: ${error.message}`);
         }
     }
 

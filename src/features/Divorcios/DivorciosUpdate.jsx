@@ -107,7 +107,7 @@ const DivorciosUpdate = () => {
                 numero_ipsa_abogado
             )
             console.log(response, 'respuesta de actualización');
-            alert("✅ Sentencia de Divorcio actualizada con éxito.");
+            alert("Sentencia de Divorcio actualizada con éxito.");
 
             setValidate(true);
             setDivorcio(null);
@@ -116,7 +116,7 @@ const DivorciosUpdate = () => {
 
         } catch (error) {
             console.error("Error al actualizar:", error);
-            alert(`❌ Error al actualizar: ${error.message}`);
+            alert(`Error al actualizar: ${error.message}`);
         }
     }
 

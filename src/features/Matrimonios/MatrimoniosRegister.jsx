@@ -542,7 +542,7 @@ const MatrimoniosRegister = () => {
                                     </div>
                                 </div>
 
-                                <div className="col-md-5"> {/* Columna 2 de 3 (Nombre) */}
+                                <div className="col-md-5"> 
                                     <div className="mb-3">
                                         <label htmlFor="nombreC2" className="form-label">Nombre y Apellido</label>
                                         <input
@@ -551,7 +551,7 @@ const MatrimoniosRegister = () => {
                                             id="nombreC2"
                                             value={
                                                 id_ciudadanoPC2
-                                                    ? `${id_ciudadanoPC2?.primer_nombre || ''} ${id_ciudadanoPC2?.primer_apellido || ''}` // Y ESTO
+                                                    ? `${id_ciudadanoPC2?.primer_nombre || ''} ${id_ciudadanoPC2?.primer_apellido || ''}` 
                                                     : ''
                                             }
                                             disabled={true}

@@ -14,6 +14,7 @@ export const Header = () => {
     { to: "/divorcios", label: "Divorcios" },
     { to: "/defunciones", label: "Defunciones" },
     { to: "/certificados", label: "Certificados" },
+    { to: "/reportes", label: "Reportes" },
   ];
 
   return (

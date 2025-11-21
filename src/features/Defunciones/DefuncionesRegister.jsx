@@ -290,10 +290,9 @@ const DefuncionesRegister = () => {
                 <h5 className="text-info">Datos del Declarante y Relaciones</h5>
                 <div className="row text-light mb-3 pb-3 mb-4">
 
-                    {/* --- BLOQUE 1: DECLARANTE (Ocupa 4 columnas para que quepan todos) --- */}
                     <div className="col-md-6">
                         <label htmlFor="idCiudadanoDeclarante" className="form-label">Cédula del Declarante</label>
-                        <div className="row g-2"> {/* g-2 para espacios pequeños entre campos */}
+                        <div className="row g-2"> 
                             <div className="col-5">
                                 <input type="text" className="form-control" name="id_ciudadano_declarante" id="idCiudadanoDeclarante"
                                     value={id_4} onChange={(e) => setId_4(e.target.value)} placeholder="Cédula XXXXXXX" />
@@ -352,10 +351,8 @@ const DefuncionesRegister = () => {
                         </div>
                     </div>
 
-                    {/* --- SEPARADOR DE FILA PARA PADRES --- */}
                     <div className="w-100 mt-3"></div>
 
-                    {/* --- BLOQUE 4: MADRE (Ocupa 6 columnas para los 3 elementos) --- */}
                     <div className="row text-light mb-3">
 
                         <label className='fs-3 text-center'>Datos de los papas Esposo 2</label>
@@ -424,7 +421,7 @@ const DefuncionesRegister = () => {
                                 </div>
                             </div>
 
-                            <div className="col-md-5"> {/* Columna 2 de 3 (Nombre) */}
+                            <div className="col-md-5"> 
                                 <div className="mb-3">
                                     <label htmlFor="nombreC2" className="form-label">Nombre y Apellido</label>
                                     <input

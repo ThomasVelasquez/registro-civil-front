@@ -24,6 +24,8 @@ import DefuncionesPage from '../features/Defunciones/DefuncionesPage';
 import DefuncionUpdate from '../features/Defunciones/DefuncionUpdate';
 import MatrimoniosUpdate from '../features/Matrimonios/MatrimoniosUpdate';
 import DivorciosUpdate from '../features/Divorcios/DivorciosUpdate';
+import MatrimonioCertificadoScreen from '../features/Matrimonios/MatrimonioCertificadoScreen';
+import ListaReportes from '../features/Reportes/ListaReportes';
 
 const NotFound = () => <h1>404: Página no encontrada</h1>;
 
@@ -84,6 +86,10 @@ const appRoutes = [
     path: 'actualizar-matrimonios',
     element: <MatrimoniosUpdate />,
   },
+  {
+    path: 'matrimonios-certificados',
+    element: <MatrimonioCertificadoScreen/>,
+  },
   /* EMPLEADOS */
   {
     path: 'empleados-lista',
@@ -141,6 +147,10 @@ const appRoutes = [
   {
     path: 'actualizar-defunciones',
     element: <DefuncionUpdate/>,
+  },
+  {
+    path: 'reportes',
+    element: <ListaReportes/>,
   },
 
 

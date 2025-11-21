@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
 import { useForm } from "../../hooks/useForm"
-import { getActaMatrimonioById, updateActaMatrimonio } from "../../utils"; // Asumo que updateActaMatrimonio envía el PATCH correcto
+import { getActaMatrimonioById, updateActaMatrimonio } from "../../utils"; 
 
 const initialForm = {
     fecha_registro_mat: "",
@@ -17,11 +17,10 @@ const MatrimoniosUpdate = () => {
 
     const [actaMatrimonio, setActaMatrimonio] = useState('');
     const [matrimonio, setMatrimonio] = useState(null);
-    const [validate, setValidate] = useState(true); // true = bloqueado (muestra datos originales), false = habilitado (muestra formValues)
+    const [validate, setValidate] = useState(true); 
     const [isLoading, setIsLoading] = useState(false);
     const [searchError, setSearchError] = useState(null);
 
-    // Desestructurar las variables de formValues
     const { fecha_registro_mat, fecha_matrimonio, lugar_registro_mat, lugar_matrimonio, hora_matrimonio } = formValues;
 
     const today = new Date().toISOString().split('T')[0];
@@ -39,7 +38,7 @@ const MatrimoniosUpdate = () => {
         setIsLoading(true);
         setSearchError(null);
         setMatrimonio(null);
-        setValidate(true); // Bloquear edición por defecto al cargar
+        setValidate(true); 
         setFormValues({});
 
         try {
@@ -71,7 +70,6 @@ const MatrimoniosUpdate = () => {
         e.preventDefault();
 
         if (validate && matrimonio) {
-            // 💡 CORRECCIÓN: Inicializar formValues con los datos del acta cargada (matrimonio)
             setFormValues({
                 fecha_registro_mat: matrimonio.fecha_registro_mat || "",
                 lugar_registro_mat: matrimonio.lugar_registro_mat || "",
@@ -80,10 +78,9 @@ const MatrimoniosUpdate = () => {
                 hora_matrimonio: matrimonio.hora_matrimonio || ""
             });
 
-            setValidate(false); // Habilitar Edición
+            setValidate(false); 
 
         } else if (!validate) {
-            // Bloquear la edición
             setValidate(true);
             alert("Edición Bloqueada.");
         }
@@ -97,7 +94,6 @@ const MatrimoniosUpdate = () => {
         }
 
         try {
-            // 🚀 CORRECCIÓN CLAVE: Pasar los 5 campos correctos a la función de utilidad
             const response = await updateActaMatrimonio(
                 actaMatrimonio,
                 fecha_registro_mat,
@@ -109,7 +105,6 @@ const MatrimoniosUpdate = () => {
             console.log(response, 'respuesta de actualización');
             alert("✅ Acta de Matrimonio actualizada con éxito.");
 
-            // Reiniciar el estado después de una actualización exitosa
             setValidate(true);
             setMatrimonio(null);
             setActaMatrimonio('');
@@ -117,20 +112,17 @@ const MatrimoniosUpdate = () => {
 
         } catch (error) {
             console.error("Error al actualizar:", error);
-            alert(`❌ Error al actualizar: ${error.message}`);
+            alert(`Error al actualizar: ${error.message}`);
         }
     }
 
-    // Función que decide qué valor mostrar en el input (original del acta o modificado por el usuario)
     const getInputValue = (key, apiProp) => {
         if (!matrimonio) return '';
 
         if (!validate) {
-            // Edición habilitada: usa el valor del formulario (formValues)
             return formValues[key] || '';
         }
 
-        // Edición bloqueada: usa el valor original del acta (matrimonio)
         return matrimonio[apiProp] || '';
     };
 
@@ -161,7 +153,6 @@ const MatrimoniosUpdate = () => {
                 {matrimonio && (
                     <>
                         < fieldset
-                            // disabled={validate} // Deshabilita todos los inputs si validate es true
                             className="p-4 rounded-3 shadow"
                             style={{
                                 backgroundColor: '#212529',
@@ -172,17 +163,15 @@ const MatrimoniosUpdate = () => {
                             <legend className="text-light">Actualización de Datos de Matrimonio (Acta N° {matrimonio.acta_matrimonio})</legend>
                             <div className="row text-light mb-3">
 
-                                {/* INPUTS DE DATOS DE REGISTRO */}
 
                                 <div className="row text-light mb-3">
-                                    {/* INPUTS DE DATOS DE REGISTRO */}
 
                                     <div className="col-md-3">
                                         <label htmlFor="fecha_registro_mat" className="form-label">Fecha de Registro Matrimonio</label>
                                         <input type="date" className="form-control" name="fecha_registro_mat"
                                             value={getInputValue('fecha_registro_mat', 'fecha_registro_mat')}
                                             onChange={handleInputChange}
-                                            disabled={validate} // 👈 Agregado
+                                            disabled={validate} 
                                         />
                                     </div>
 
@@ -191,18 +180,17 @@ const MatrimoniosUpdate = () => {
                                         <input type="text" className="form-control" name="lugar_registro_mat"
                                             value={getInputValue('lugar_registro_mat', 'lugar_registro_mat')}
                                             onChange={handleInputChange}
-                                            disabled={validate} // 👈 Agregado
+                                            disabled={validate} 
                                         />
                                     </div>
 
-                                    {/* INPUTS DE DATOS DE MATRIMONIO */}
 
                                     <div className="col-md-3">
                                         <label htmlFor="fecha_matrimonio" className="form-label">Fecha de Matrimonio</label>
                                         <input type="date" className="form-control" name="fecha_matrimonio"
                                             value={getInputValue('fecha_matrimonio', 'fecha_matrimonio')}
                                             onChange={handleInputChange}
-                                            disabled={validate} // 👈 Agregado
+                                            disabled={validate} 
                                         />
                                     </div>
 
@@ -211,7 +199,7 @@ const MatrimoniosUpdate = () => {
                                         <input type="text" className="form-control" name="lugar_matrimonio"
                                             value={getInputValue('lugar_matrimonio', 'lugar_matrimonio')}
                                             onChange={handleInputChange}
-                                            disabled={validate} // 👈 Agregado
+                                            disabled={validate}
                                         />
                                     </div>
 
@@ -220,7 +208,7 @@ const MatrimoniosUpdate = () => {
                                         <input type="time" className="form-control" name="hora_matrimonio"
                                             value={getInputValue('hora_matrimonio', 'hora_matrimonio')}
                                             onChange={handleInputChange}
-                                            disabled={validate} // 👈 Agregado
+                                            disabled={validate} 
                                         />
                                     </div>
 

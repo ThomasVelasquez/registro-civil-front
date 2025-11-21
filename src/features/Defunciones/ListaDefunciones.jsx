@@ -22,7 +22,6 @@ const ListaDefunciones = () => {
         { label: "Apellido Decl.", key: "apellido1_declarante" },
         { label: "Relación", key: "relacion_con_fallecido" },
 
-        // --- Padres (Opcional) ---
         { label: "Cédula Madre", key: "cedula_madre" },
         { label: "Nombre Madre", key: "nombre1_madre" },
         { label: "Nombre Padre", key: "nombre1_padre" },

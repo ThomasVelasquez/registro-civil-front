@@ -201,6 +201,11 @@ export const getActaMatrimonioById = async (id) => {
     return response?.data
 }
 
+export const getDataCertificateMatrimonio = async (id) => {
+    const response = await axios.get(`${baseUrl}/matrimonios/certificado/${id}`)
+    return response?.data
+}
+
 
 
 export const createMatrimonios = async (
@@ -417,5 +422,11 @@ export const createDefuncion = async (
     }
 
     const response = await axios.post(`${baseUrl}/defunciones`, payload)
+    return response?.data
+}
+
+
+export const allReportes = async () => {
+    const response = await axios.get(`${baseUrl}/reportes/volumen`)
     return response?.data
 }
